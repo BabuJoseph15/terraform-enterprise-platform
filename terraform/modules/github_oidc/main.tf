@@ -29,8 +29,12 @@ resource "aws_iam_role" "github_actions" {
         Condition = {
           StringEquals = {
             "token.actions.githubusercontent.com:aud" = "sts.amazonaws.com"
+          }
 
-            "token.actions.githubusercontent.com:sub" = "repo:BabuJoseph15/terraform-enterprise-platform:ref:refs/heads/master"
+          StringLike = {
+            "token.actions.githubusercontent.com:sub" = [
+              "repo:BabuJoseph15/terraform-enterprise-platform:*"
+            ]
           }
         }
       }
