@@ -12,5 +12,9 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Print OIDC Claims
-        uses: github/actions-oidc-debugger@main
+      - name: Show GitHub Context
+        run: |
+          echo "REPOSITORY=${{ github.repository }}"
+          echo "REF=${{ github.ref }}"
+          echo "WORKFLOW=${{ github.workflow }}"
+          echo "ACTOR=${{ github.actor }}"
