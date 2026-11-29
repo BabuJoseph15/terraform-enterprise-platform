@@ -1,4 +1,4 @@
-name: OIDC Validate
+name: OIDC Claims
 
 on:
   workflow_dispatch:
@@ -8,16 +8,16 @@ permissions:
   contents: read
 
 jobs:
-  validate:
+  claims:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Configure AWS Credentials
-        uses: aws-actions/configure-aws-credentials@v4
-        with:
-          role-to-assume: arn:aws:iam::774055931904:role/enterprise-platform-dev-github-actions-role
-          aws-region: ap-southeast-2
-
-      - name: Test AWS Access
+      - name: Get OIDC Token
         run: |
-          aws sts get-caller-identity
+          TOKEN=$(curl -s \
+            -H "Authorization: bearer $ACTIONS_ID_TOKEN_REQUEST_TOKEN" \
+            "${ACTIONS_ID_TOKEN_REQUEST_URL}&audience=sts.amazonaws.com" | jq -r '.value')
+
+          PAYLOAD=$(echo "$TOKEN" | cut -d "." -f2 | base64 -d 2>/dev/null)
+
+          echo "$PAYLOAD"
