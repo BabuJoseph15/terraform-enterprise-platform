@@ -14,7 +14,19 @@ jobs:
     steps:
       - name: Show GitHub Context
         run: |
-          echo "REPOSITORY=${{ github.repository }}"
-          echo "REF=${{ github.ref }}"
-          echo "WORKFLOW=${{ github.workflow }}"
-          echo "ACTOR=${{ github.actor }}"
+          echo "Repository: ${{ github.repository }}"
+          echo "Ref: ${{ github.ref }}"
+          echo "Workflow: ${{ github.workflow }}"
+          echo "Actor: ${{ github.actor }}"
+
+      - name: Show OIDC Environment
+        run: |
+          echo "OIDC URL Exists:"
+          echo $ACTIONS_ID_TOKEN_REQUEST_URL
+
+          echo "OIDC Token Exists:"
+          if [ -n "$ACTIONS_ID_TOKEN_REQUEST_TOKEN" ]; then
+            echo "YES"
+          else
+            echo "NO"
+          fi
